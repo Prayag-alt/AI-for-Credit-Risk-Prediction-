@@ -1,3 +1,4 @@
+streamlit
 ipython
 lime
 openpyxl
@@ -6,3 +7,6 @@ scikit-learn
 seaborn
 shap
 xgboost
+matplotlib
+numpy
+pandas
