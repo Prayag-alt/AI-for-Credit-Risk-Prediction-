@@ -38,9 +38,12 @@ st.markdown("""
     }
 
     /* Hide default Streamlit header/footer */
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    header {visibility: hidden;}
+    /* Hide default Streamlit menu/footer, keep header transparent for sidebar toggle */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {
+    background: transparent !important;
+}
 
     /* ---------- Sidebar ---------- */
     [data-testid="stSidebar"] {
