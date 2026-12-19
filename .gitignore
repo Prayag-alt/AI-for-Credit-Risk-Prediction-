@@ -1,29 +1,12 @@
-# Python
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
+*.pyo
+.DS_Store
+venv/
+.venv/
 *.egg-info/
 dist/
 build/
-*.egg
-
-# Virtual environments
-venv/
-.env/
-env/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
-Thumbs.db
-.DS_Store
-
-# Large model files (optional — uncomment if you don't want to push them)
-# models/*.pkl
-
-# Data files (optional — uncomment if dataset is too large)
-# data/*.csv
+.ipynb_checkpoints/
+data/.ipynb_checkpoints/
+documentation/.ipynb_checkpoints/
