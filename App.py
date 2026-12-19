@@ -37,13 +37,12 @@ st.markdown("""
         font-family: 'Inter', sans-serif;
     }
 
-    /* Hide default Streamlit header/footer */
     /* Hide default Streamlit menu/footer, keep header transparent for sidebar toggle */
-#MainMenu {visibility: hidden;}
-footer {visibility: hidden;}
-header {
-    background: transparent !important;
-}
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {
+        background: transparent !important;
+    }
 
     /* ---------- Sidebar ---------- */
     [data-testid="stSidebar"] {
@@ -347,56 +346,57 @@ if predict_button:
     # Feature Engineering
     engineered_df = engineering(infos_df, cleaned_df, new_col_scaler)
 
+    # Prediction
+    pred = model.predict(engineered_df)[0]
+
     # Store in session
     st.session_state['credit_risk_scaler'] = credit_risk_scaler
     st.session_state['new_col_scaler'] = new_col_scaler
     st.session_state['model_info'] = engineered_df
     st.session_state['model'] = model
-
-    # Prediction
-    pred = model.predict(engineered_df)[0]
     st.session_state['pred'] = pred
+    st.session_state['message'] = "✅ Loan Approved" if pred == 1 else "❌ Loan Denied"
 
     # Probabilities
     try:
         proba = model.predict_proba(engineered_df)[0]
-        confidence = round(max(proba) * 100, 1)
-        st.session_state['confidence'] = confidence
+        st.session_state['confidence'] = round(max(proba) * 100, 1)
         st.session_state['proba'] = proba
     except Exception:
-        confidence = None
         st.session_state['confidence'] = None
+        st.session_state['proba'] = None
 
-    # Result
+
+# ---------------- DISPLAY RESULT & NAVIGATION ----------------
+if 'pred' in st.session_state:
+    pred = st.session_state['pred']
+    confidence = st.session_state.get('confidence')
+
     if pred == 1:
-        message = "✅ Loan Approved"
-        st.session_state["message"] = message
         st.markdown(f"""
         <div class="result-approved">
             <div class="result-icon">🎉</div>
             <div class="result-title">Loan Approved!</div>
             <div class="result-subtitle">
                 Based on your profile, you are <strong>eligible</strong> for the loan.
-                {"<br>Model Confidence: <strong>" + str(confidence) + "%</strong>" if confidence else ""}
+                {"<br>Model Confidence: <strong>" + str(confidence) + "%</strong>" if confidence is not None else ""}
             </div>
         </div>
         """, unsafe_allow_html=True)
     else:
-        message = "❌ Loan Denied"
-        st.session_state["message"] = message
         st.markdown(f"""
         <div class="result-denied">
             <div class="result-icon">⚠️</div>
             <div class="result-title">Loan Not Approved</div>
             <div class="result-subtitle">
                 Based on your profile, you are <strong>not eligible</strong> at this time.
-                {"<br>Model Confidence: <strong>" + str(confidence) + "%</strong>" if confidence else ""}
+                {"<br>Model Confidence: <strong>" + str(confidence) + "%</strong>" if confidence is not None else ""}
             </div>
         </div>
         """, unsafe_allow_html=True)
 
     # Confidence Gauge
-    if confidence:
+    if confidence is not None:
         fig = go.Figure(go.Indicator(
             mode="gauge+number",
             value=confidence,
@@ -432,7 +432,7 @@ if predict_button:
         if st.button("📊 View SHAP Analysis"):
             st.switch_page('pages/XAI.py')
 
-elif not predict_button:
+else:
     # Show a placeholder when no prediction yet
     st.markdown("""
     <div class="glass-card" style="text-align:center; padding: 60px 20px;">
