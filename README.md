@@ -1,31 +1,29 @@
-# Explainable AI for Credit Risk Assessment Project
+# 🏦 Credit Risk Prediction with Explainable AI
 
-This repository contains resources for a project on Explainable Artificial Intelligence (XAI) in credit risk assessment. It involves tracking dataset changes, documenting data preprocessing steps, and exploring how to build and understand AI models for credit risk.
+An interactive Streamlit web application that predicts credit risk using three machine learning models (**Logistic Regression**, **Random Forest**, and **XGBoost**) with transparent, per-applicant **SHAP** explanations and side-by-side model comparison.
 
-Deployed using streamlit https://explainable-ai-credit-risk-assessment-project-ahm6yirrymqxnmwn.streamlit.app/
+## Features
 
-## Project Background
-This project is my final year work for 2024, where I am focusing on implementing XAI techniques in credit risk assessment. The objective is to develop models that are both accurate and easy to explain, helping to shed light on the factors that drive credit risk decisions. This repository has a collection of datasets, scripts, and documentation related to the implementation.
+- **Predict Risk tab**: Enter applicant details in the sidebar, choose a model, get a risk probability verdict, probability breakdown chart, and live SHAP feature-contribution explanation.
+- **Model Comparison tab**: Runs all three models on the same applicant input, flags agreement/disagreement, plots a probability comparison chart, and recommends the most confident/majority model.
+- **Reproducible pipeline**: End-to-end training script (`train.py`) generates models, encoders, scaler, and evaluation plots in `models/`.
 
-## Structure
-- `data/`: This directory houses the datasets. Each version of the dataset is stored with a unique version number in its name.
-- `documentation/`: This section contains notes on data preprocessing, feature creation, and other relevant topics.
-- `scripts/`: This is where you'll find code for data manipulation, feature creation, and other tasks.
+## Run Locally
 
-## Data Versioning Approach
-To track changes to the datasets, I am using [Git](https://git-scm.com/). This helps keep a record of changes over time, with descriptive commit messages explaining what has been done. Tagging is used to mark important points in the project's development.
+```bash
+pip install -r requirements.txt
+streamlit run App.py
+```
 
-## Data Preparation Process
-When working with the data, I am applying the following steps:
-- **Cleaning**: This involves dealing with duplicates, filling in missing values, and correcting inconsistencies.
-- **Normalization**: This step ensures numerical features have consistent scales.
-- **Feature Engineering**: Creating new data features based on domain insights.
-- **Encoding**: Converting categorical variables into numerical formats where needed.
+To retrain all models and regenerate evaluation/SHAP/LIME plots:
 
-## Getting Started
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/yourusername/explainable-ai-credit-risk-project.git
+```bash
+python train.py
+```
 
-## License
-This project is licensed under the [MIT License](LICENSE).
+## Deploy to Streamlit Community Cloud
+
+1. Push this repository to GitHub (make sure `models/*.pkl` and `data/german_credit.csv` are included).
+2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+3. Click **New app**, select this repository, branch `main`, and set the main file path to `app.py`.
+4. Click **Deploy**.
